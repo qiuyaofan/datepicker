@@ -58,7 +58,8 @@
     // 日获取月份天数
     getMonthDay: function (month, year) {
       var prevMonth = month - 1 < 0 ? 11 : month - 1;
-      return month === 2 && year % 4 === 0 ? '29' : EVERYMONTHHASDAY[prevMonth];
+      var leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      return Number(month) === 2 && leapYear ? 29 : EVERYMONTHHASDAY[prevMonth];
     },
     // 匹配是否有相应的时间格式
     getFormat: function (format) {
